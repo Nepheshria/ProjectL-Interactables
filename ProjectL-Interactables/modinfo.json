@@ -3,9 +3,11 @@
   "type": "Code",
   "modid": "linteractables",
   "name": "ProjectL Interactables",
-  "authors": ["SleepyEyes"],
+  "authors": [
+    "SleepyEyes"
+  ],
   "description": "Door, Keys, Trap everything to make a good labyrinth",
-  "version": "1.0.0",
+  "version": "1.0.2",
   "dependencies": {
     "game": "1.22.0"
   }

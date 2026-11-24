@@ -23,10 +23,10 @@ namespace ProjectLInteractables.Blocks {
 
         public override void OnEntityCollide(IWorldAccessor world, Entity entity, BlockPos pos, BlockFacing facing, Vec3d collideSpeed, bool isImpact) {
 
-            if (portal_location == null) {
-                entity.World.Logger.Warning("Portal location not set!");
-                return;
-            }
+            // if (portal_location == null) {
+            //     entity.World.Logger.Warning("Portal location not set!");
+            //     return;
+            // }
 
             if (entity.World.Side == EnumAppSide.Server) {
                 if (entity is not EntityPlayer) return;
@@ -34,7 +34,11 @@ namespace ProjectLInteractables.Blocks {
                 AssetLocation sound = new("linteractables:sounds/effect/Pop");
                 entity.World.PlaySoundAt(sound, entity, null, 0.5F, 5);
 
-                entity.TeleportTo(portal_location.XInt, portal_location.YInt, portal_location.ZInt);
+                // Just 1000 +x
+
+                // entity.TeleportTo(portal_location.XInt, portal_location.YInt, portal_location.ZInt);
+                Vec3d target_loc = entity.Pos.XYZ;
+                entity.TeleportTo(target_loc.XInt + 1000, target_loc.YInt, target_loc.ZInt);
                 return;
             }
 

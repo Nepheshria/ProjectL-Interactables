@@ -4,26 +4,82 @@
   "replaceable": 120,
   "requiredMiningTier": 169,
   "variantgroups": [
-    { "code": "rock", "loadFromProperties": "game:block/rock" },
-    { "code": "color", "loadFromProperties": "linteractables:doorcolors" }
+    {
+      "code": "rock",
+      "loadFromProperties": "game:block/rock"
+    },
+    {
+      "code": "color",
+      "loadFromProperties": "linteractables:doorcolors"
+    }
   ],
   "creativeinventory": {
-    "general": ["*"],
-    "construction": ["*"],
-    "linteractables": ["*"]
+    "general": [
+      "*"
+    ],
+    "construction": [
+      "*"
+    ],
+    "linteractables": [
+      "*"
+    ]
   },
   "attributes": {
     "color": "{color}"
   },
-  "shape": { "base": "game:block/basic/cube" },
+  "shape": {
+    "base": "game:block/basic/cube"
+  },
   "drawtype": "cube",
   "heldTpIdleAnimation": "holdbothhandslarge",
   "heldRightReadyAnimation": "heldblockready",
   "heldTpUseAnimation": "twohandplaceblock",
-  "textures": {
-    "all": {
-      "base": "game:block/stone/polishedrock/{rock}",
-      "overlays": ["linteractables:block/overlay/bumper/bumperOverlay-{color}"]
+  "texturesByType": {
+    "@*-(green|blue|maroon|orange|yellow|violet)": {
+      "up": {
+        "base": "game:block/stone/polishedrock/{rock}",
+        "overlays": [
+          "linteractables:block/overlay/bumper/bumperOverlay-{color}1"
+        ]
+      },
+      "down": {
+        "base": "game:block/stone/polishedrock/{rock}",
+        "overlays": [
+          "linteractables:block/overlay/bumper/bumperOverlay-{color}2"
+        ]
+      },
+      "south": {
+        "base": "game:block/stone/polishedrock/{rock}",
+        "overlays": [
+          "linteractables:block/overlay/bumper/bumperOverlay-{color}3"
+        ]
+      },
+      "north": {
+        "base": "game:block/stone/polishedrock/{rock}",
+        "overlays": [
+          "linteractables:block/overlay/bumper/bumperOverlay-{color}4"
+        ]
+      },
+      "west": {
+        "base": "game:block/stone/polishedrock/{rock}",
+        "overlays": [
+          "linteractables:block/overlay/bumper/bumperOverlay-{color}5"
+        ]
+      },
+      "east": {
+        "base": "game:block/stone/polishedrock/{rock}",
+        "overlays": [
+          "linteractables:block/overlay/bumper/bumperOverlay-{color}6"
+        ]
+      }
+    },
+    "*": {
+      "all": {
+        "base": "game:block/stone/polishedrock/{rock}",
+        "overlays": [
+          "linteractables:block/overlay/bumper/bumperOverlay-{color}"
+        ]
+      }
     }
   },
   "sounds": {
@@ -36,8 +92,16 @@
     }
   },
   "tpHandTransform": {
-    "translation": { "x": -1.23, "y": -0.91, "z": -0.8 },
-    "rotation": { "x": -2, "y": 25, "z": -78 },
+    "translation": {
+      "x": -1.23,
+      "y": -0.91,
+      "z": -0.8
+    },
+    "rotation": {
+      "x": -2,
+      "y": 25,
+      "z": -78
+    },
     "scale": 0.4
   }
 }

@@ -18,7 +18,7 @@ namespace ProjectLInteractables.Blocks {
     */
     internal class BlockPortal : Block {
 
-        public static Vec3d portal_location = null;
+        public static Vec3d? portal_location = null;
 
 
         public override void OnEntityCollide(IWorldAccessor world, Entity entity, BlockPos pos, BlockFacing facing, Vec3d collideSpeed, bool isImpact) {
@@ -37,7 +37,7 @@ namespace ProjectLInteractables.Blocks {
                 // Just 1000 +x
 
                 // entity.TeleportTo(portal_location.XInt, portal_location.YInt, portal_location.ZInt);
-                Vec3d target_loc = entity.Pos.XYZ;
+                Vec3d target_loc = pos.ToVec3d();
                 entity.TeleportTo(target_loc.XInt + 1000, target_loc.YInt, target_loc.ZInt);
                 return;
             }

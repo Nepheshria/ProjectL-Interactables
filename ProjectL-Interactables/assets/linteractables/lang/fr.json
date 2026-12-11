@@ -1312,5 +1312,6 @@
   "linteractables:block-ldoorkeyhole-slate-maroon": "Serrure de porte bordeaux en ardoise",
   "linteractables:block-lbumper-bauxite-maroon": "Bumper bordeaux en bauxite",
   "linteractables:block-ldoorblock-bauxite-maroon": "Bloc de porte bordeaux en bauxite",
-  "linteractables:block-ldoorkeyhole-bauxite-maroon": "Serrure de porte bordeaux en bauxite"
+  "linteractables:block-ldoorkeyhole-bauxite-maroon": "Serrure de porte bordeaux en bauxite",
+  "linteractables:block-lportal": "Portail Final"
 }

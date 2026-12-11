@@ -91,7 +91,7 @@ namespace ProjectLInteractables.Blocks {
         private void DestroyBlocksWithDelay(IWorldAccessor world, List<BlockPos> positions, IPlayer player) {
             int index = 0;
 
-            Action<float> destroyNext = null;
+            Action<float>? destroyNext = null;
             destroyNext = (dt) => {
                 if (index >= positions.Count) return;
 

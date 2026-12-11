@@ -21,7 +21,14 @@ namespace ProjectLInteractables.Items {
             Vec3d cur_pos = byEntity.Pos.XYZ.Add(0, byEntity.LocalEyePos.Y / 2, 0);
 
             // Read attributes from the actual itemstack
-            ITreeAttribute target = slot.Itemstack.Attributes.GetTreeAttribute("target");
+            ItemStack? target_stack = slot.Itemstack;
+
+            if (target_stack == null) {
+                byEntity.World.Logger.Warning("Locator not found!");
+                return;
+            }
+
+            ITreeAttribute? target = target_stack.Attributes.GetTreeAttribute("target");
 
             if (target == null) {
                 byEntity.World.Logger.Warning("Locator has no configured target!");
@@ -41,10 +48,24 @@ namespace ProjectLInteractables.Items {
 
             if (byEntity.World.Side == EnumAppSide.Client) {
                 // Direction laser
+
                 for (int i = 20; i < 75; i++) {
                     Vec3d realPos = cur_pos + target_dir * i * 0.05;
 
-                    byEntity.World.SpawnParticles(1, ColorUtil.ToRgba(255, 255, 0, 0), realPos, realPos, Vec3f.Zero, Vec3f.Zero, 0.5F, 0F, 1, EnumParticleModel.Cube);
+                    SimpleParticleProperties particleProperties = new(
+                        1, 1,
+                        ColorUtil.ToRgba(255, 255, 0, 0),
+                        realPos,
+                        realPos,
+                        Vec3f.Zero,
+                        Vec3f.Zero,
+                        0.3f
+                    ) {
+                        LightEmission = ColorUtil.ToRgba(255, 255, 0, 0),
+                        GravityEffect = 0
+                    };
+
+                    byEntity.World.SpawnParticles(particleProperties);
                 }
                 return;
             }
@@ -55,7 +76,11 @@ namespace ProjectLInteractables.Items {
             // Get player
             if (byEntity is not EntityPlayer entityPlayer) return;
 
-            IServerPlayer player = entityPlayer.Player as IServerPlayer;
+            IServerPlayer? player = null;
+
+            if (entityPlayer.Player is IServerPlayer) {
+                player = entityPlayer.Player as IServerPlayer;
+            }
 
             if (player == null) return;
 

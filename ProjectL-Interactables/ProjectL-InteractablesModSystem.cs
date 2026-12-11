@@ -9,10 +9,20 @@ using Vintagestory.API.Client;
 using ProjectLInteractables.Items;
 using Vintagestory.API.MathTools;
 using Vintagestory.API.Datastructures;
+using System;
+using System.Collections;
+using System.Collections.Generic;
 
 namespace ProjectL_Interactables;
 
 public class ProjectL_InteractablesModSystem : ModSystem {
+
+    ICoreServerAPI? serverApi;
+    bool NO_RETURN = false; // Set player to spectator if true
+
+    Dictionary<String, Vec3i> LAST_DEATH_POS = new();
+
+
     // Called on server and client
     public override void Start(ICoreAPI api) {
         base.Start(api);
@@ -34,6 +44,8 @@ public class ProjectL_InteractablesModSystem : ModSystem {
     public override void StartServerSide(ICoreServerAPI api) {
         base.StartServerSide(api);
         Mod.Logger.Notification("Hello from Interactables ready to Labyrinth!");
+
+        serverApi = api;
 
         api.ChatCommands.Create("setlocator")
             .WithDescription("Configure the locator target")
@@ -85,6 +97,95 @@ public class ProjectL_InteractablesModSystem : ModSystem {
 
                 return TextCommandResult.Success();
             });
+
+        api.ChatCommands.Create("NoReturn")
+            .WithDescription("Debug NO_RETURN Toogle")
+            .RequiresPrivilege(Privilege.chat)
+            .RequiresPlayer()
+            .HandleWith((args) => {
+                this.NO_RETURN = !this.NO_RETURN;
+
+                BroadcastNoReturnStatus();
+
+                return TextCommandResult.Success();
+            });
+
+        api.Event.SaveGameLoaded += OnSaveGameLoading;
+        api.Event.GameWorldSave += OnSaveGameSaving;
+        api.Event.PlayerDeath += OnPlayerDeath;
+        api.Event.PlayerRespawn += OnPlayerRespawn;
+
+    }
+
+    private void OnSaveGameLoading() {
+        if (serverApi == null) return;
+
+        byte[] data = serverApi.WorldManager.SaveGame.GetData("L_INTERACT");
+
+        if (data == null || data.Length == 0) {
+            return;
+        }
+
+        BitArray bits = new(data);
+
+        NO_RETURN = bits[0];
+    }
+
+    private void OnSaveGameSaving() {
+        if (serverApi == null) return;
+
+        BitArray bits = new(8);
+
+        // Save the values
+        bits[0] = NO_RETURN;
+
+        byte[] data = new byte[(bits.Length + 7) / 8];
+        bits.CopyTo(data, 0);
+
+        serverApi.WorldManager.SaveGame.StoreData("L_INTERACT", data);
+    }
+
+    private void OnPlayerDeath(IServerPlayer byPlayer, DamageSource damageSource) {
+        BroadcastNoReturnStatus();
+        if (!NO_RETURN) return;
+
+        // Save player location
+        Vec3i pos = byPlayer.Entity.Pos.AsBlockPos.AsVec3i;
+        PlayerSpawnPos playerSpawnPos = new(pos.X, pos.Y, pos.Z);
+        byPlayer.SetSpawnPosition(playerSpawnPos);
+
+        // DEBUG to remove
+        // serverApi?.BroadcastMessageToAllGroups(
+        //     $"[ProjectL-Interactables] {byPlayer.PlayerName} has died. NO_RETURN is ENABLED.",
+        //     EnumChatType.Notification
+        // );
+
+        LAST_DEATH_POS[byPlayer.PlayerName] = pos;
+    }
+
+    private void OnPlayerRespawn(IServerPlayer byPlayer) {
+        if (serverApi == null || LAST_DEATH_POS == null) return;
+
+        Vec3i? pos = LAST_DEATH_POS[byPlayer.PlayerName];
+
+        if (pos == null) return;
+
+        byPlayer.WorldData.CurrentGameMode = EnumGameMode.Spectator;
+        byPlayer.WorldData.NoClip = true;
+        byPlayer.WorldData.FreeMove = true;
+        byPlayer.Entity.TeleportTo(pos.X, pos.Y, pos.Z);
+        byPlayer.BroadcastPlayerData();
+    }
+
+    private void BroadcastNoReturnStatus() {
+        if (serverApi == null) return;
+
+        string status = NO_RETURN ? "ENABLED" : "DISABLED";
+
+        serverApi.BroadcastMessageToAllGroups(
+            $"[ProjectL-Interactables] NO_RETURN is {status}",
+            EnumChatType.Notification
+        );
     }
 
     public override void StartClientSide(ICoreClientAPI api) {

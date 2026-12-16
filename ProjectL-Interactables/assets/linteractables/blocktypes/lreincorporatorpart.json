@@ -1,0 +1,24 @@
+{
+  "code": "lreincorporatorpart",
+  "class": "linteractables.lreincorporatorpart",
+  "replaceable": 120,
+  "requiredMiningTier": 169,
+  "creativeinventory": {
+    "general": []
+  },
+  "drawtype": "Cube",
+  "textures": {
+    "all": {
+      "base": "linteractables:block/transparent"
+    }
+  },
+  "sideopaque": {
+    "all": false
+  },
+  "lightAbsorption": 0,
+  "resistance": 0.1,
+  "blockmaterial": "Glass",
+  "sounds": {
+    "walk": "game:walk/metal"
+  }
+}

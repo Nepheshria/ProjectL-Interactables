@@ -2,38 +2,40 @@
   "code": "ldoorkey",
   "class": "linteractables.ldoorkey",
   "variantgroups": [
-    { "code": "color", "loadFromProperties": "linteractables:doorcolors" }
+    {
+      "code": "color",
+      "loadFromProperties": "linteractables:doorcolors"
+    }
   ],
   "creativeinventory": {
-    "general": ["*"],
-    "items": ["*"],
-    "linteractablesitems": ["*"]
+    "general": [
+      "*"
+    ],
+    "items": [
+      "*"
+    ],
+    "linteractablesitems": [
+      "*"
+    ]
   },
   "shape": {
     "base": "linteractables:item/key"
   },
   "textures": {
-    "wing": { "base": "game:block/metal/plate/bismuth" },
-    "core": { "base": "game:block/metal/plate/uranium" },
-    "color": { "base": "linteractables:color/colorfull-{color}" }
+    "wing": {
+      "base": "game:block/metal/plate/bismuth"
+    },
+    "core": {
+      "base": "game:block/metal/plate/uranium"
+    },
+    "color": {
+      "base": "linteractables:color/colorfull-{color}"
+    }
   },
   "behaviors": [
-    { "name": "GroundStorable" }
-    // {
-    //   "name": "ArtPigment", //TODO make work with custom color
-    //   "properties": {
-    //     "decorBlockCodes": ["caveart-charcoal-1-*"],
-    //     "paintableOnBlockMaterials": [
-    //       "Stone",
-    //       "Wood",
-    //       "Brick",
-    //       "Ceramic",
-    //       "Metal",
-    //       "Meta"
-    //     ],
-    //     "consumeChance": 0
-    //   }
-    // }
+    {
+      "name": "GroundStorable"
+    }
   ],
   "attributes": {
     "color": "{color}",
@@ -43,11 +45,11 @@
     },
     "handbook": {
       "include": true,
-      "groupByName": "*-ldoorkey-*"
-      // "extraSections": {
-      //   "text": "lkey-desc",
-      //   "title": "lkey-title"
-      // }
+      "groupByName": "*-ldoorkey-*",
+      "extraSections": {
+        "text": "liceworld:lkey-desc",
+        "title": "liceworld:lkey-title"
+      }
     }
   },
   "storageFlags": 1,
@@ -83,6 +85,19 @@
       "z": 0
     },
     "scale": 2
+  },
+  "groundStorageTransform": {
+    "translation": {
+      "x": 0.5,
+      "y": 0.5,
+      "z": 0.5
+    },
+    "origin": {
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "scale": 0.75
   },
   "fphandtransform": {
     "translation": {

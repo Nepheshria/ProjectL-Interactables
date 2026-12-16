@@ -17,6 +17,10 @@
   "shape": {
     "base": "linteractables:block/finalportal"
   },
+  "sideopaque": {
+    "all": false
+  },
+  "renderpass": "transparent",
   "textures": {},
   "drawtype": "JSON",
   "heldTpIdleAnimation": "holdbothhandslarge",

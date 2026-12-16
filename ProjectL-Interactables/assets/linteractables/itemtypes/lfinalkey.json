@@ -49,8 +49,13 @@
   },
   "groundTransform": {
     "translation": {
-      "x": -11,
-      "y": -17,
+      "x": 0,
+      "y": 0,
+      "z": 0
+    },
+    "rotation": {
+      "x": 0,
+      "y": 0,
       "z": 0
     },
     "origin": {
@@ -58,7 +63,7 @@
       "y": 0,
       "z": 0
     },
-    "scale": 0.75
+    "scale": 2.0
   },
   "tpHandTransform": {
     "translation": {

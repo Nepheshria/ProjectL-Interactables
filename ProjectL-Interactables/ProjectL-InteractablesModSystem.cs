@@ -12,13 +12,14 @@ using Vintagestory.API.Datastructures;
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using ProjectLInteractables.BlockEntities;
 
 namespace ProjectL_Interactables;
 
 public class ProjectL_InteractablesModSystem : ModSystem {
 
-    ICoreServerAPI? serverApi;
-    bool NO_RETURN = false; // Set player to spectator if true
+    public ICoreServerAPI? serverApi;
+    public bool NO_RETURN = false; // Set player to spectator if true
 
     Dictionary<String, Vec3i> LAST_DEATH_POS = new();
 
@@ -34,6 +35,11 @@ public class ProjectL_InteractablesModSystem : ModSystem {
         api.RegisterBlockClass(Mod.Info.ModID + ".ldoorkeyhole", typeof(BlockLDoorKeyhole));
         api.RegisterBlockClass(Mod.Info.ModID + ".lfgatelock", typeof(BlockLFGateLock));
         api.RegisterBlockClass(Mod.Info.ModID + ".portal", typeof(BlockPortal));
+        api.RegisterBlockClass(Mod.Info.ModID + ".lreincorporator", typeof(BlockReincorporator));
+        api.RegisterBlockClass(Mod.Info.ModID + ".lreincorporatorpart", typeof(BlockReincorporatorPart));
+
+        // Register Blocks
+        api.RegisterBlockEntityClass(Mod.Info.ModID + ".lreincorporatorentity", typeof(BlockEntityReincorporator));
 
         // Register Items
         api.RegisterItemClass(Mod.Info.ModID + ".ldoorkey", typeof(ItemLDoorKey));
@@ -98,15 +104,34 @@ public class ProjectL_InteractablesModSystem : ModSystem {
                 return TextCommandResult.Success();
             });
 
-        api.ChatCommands.Create("NoReturn")
-            .WithDescription("Debug NO_RETURN Toogle")
+        api.ChatCommands.Create("noreturn")
+            .WithDescription("Debug NO_RETURN Toggle/Status/On/Off")
             .RequiresPrivilege(Privilege.chat)
             .RequiresPlayer()
+            .WithArgs(api.ChatCommands.Parsers.Word("mode"))
             .HandleWith((args) => {
-                this.NO_RETURN = !this.NO_RETURN;
+                if (args.ArgCount != 1) {
+                    return TextCommandResult.Error("Usage: /noreturn <Toggle|Status|On|Off>", "400");
+                }
 
-                BroadcastNoReturnStatus();
+                string mode = (string)args[0];
 
+                switch (mode.ToLowerInvariant()) {
+                    case "toggle":
+                        NO_RETURN = !NO_RETURN;
+                        break;
+                    case "status":
+                        BroadcastNoReturnStatus();
+                        break;
+                    case "on":
+                        NO_RETURN = true;
+                        break;
+                    case "off":
+                        NO_RETURN = false;
+                        break;
+                    default:
+                        return TextCommandResult.Error("Invalid option. Use Toggle, Status, On, or Off.", "400");
+                }
                 return TextCommandResult.Success();
             });
 

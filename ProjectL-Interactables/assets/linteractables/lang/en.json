@@ -1313,5 +1313,7 @@
   "linteractables:block-lbumper-bauxite-maroon": "Maroon bauxite bumper",
   "linteractables:block-ldoorblock-bauxite-maroon": "Maroon bauxite door block",
   "linteractables:block-ldoorkeyhole-bauxite-maroon": "Maroon bauxite door keyhole",
-  "linteractables:block-lportal": "End Portal"
+  "linteractables:block-lportal": "End Portal",
+  "linteractables:block-lreincorporator": "Reincorporator",
+  "linteractables:block-lreincorporatorpart": "Reincorporator"
 }
